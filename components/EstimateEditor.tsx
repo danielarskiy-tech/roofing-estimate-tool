@@ -103,6 +103,35 @@ export default function EstimateEditor() {
         </div>
       </div>
 
+      {/* Solar Measurement Panel */}
+      {estimate.solarMeasurement && (
+        <section className="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-4">
+          <div className="flex items-center gap-2">
+            <svg className="w-4 h-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>
+            <h2 className="font-semibold text-sky-800">Satellite Roof Measurement</h2>
+            <span className="text-xs text-sky-500 bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-full ml-auto">
+              Google Solar API · {estimate.solarMeasurement.imageryQuality}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {[
+              { label: "Total Roof Area", value: `${estimate.solarMeasurement.roofAreaFt2.toLocaleString()} ft²` },
+              { label: "Ground Footprint", value: `${estimate.solarMeasurement.groundFootprintFt2.toLocaleString()} ft²` },
+              { label: "Avg Pitch", value: `${estimate.solarMeasurement.pitchRise} (${estimate.solarMeasurement.pitchDegrees}°)` },
+              { label: "Roof Segments", value: `${estimate.solarMeasurement.segmentCount}` },
+            ].map(({ label, value }) => (
+              <div key={label} className="bg-white rounded-xl px-4 py-3 border border-sky-100">
+                <div className="text-xs text-slate-400 mb-0.5">{label}</div>
+                <div className="font-bold text-slate-800">{value}</div>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-sky-400">Imagery date: {estimate.solarMeasurement.imageryDate} · Used to auto-calculate roofing squares and pricing</p>
+        </section>
+      )}
+
       {/* Company Info */}
       <section className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
         <h2 className="font-semibold text-slate-800 border-b border-slate-100 pb-2">Company Info</h2>

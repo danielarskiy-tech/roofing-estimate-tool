@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { FormInputs, calculateEstimate, EstimateData } from "@/lib/calculations";
+import { FormInputs, SolarMeasurement, calculateEstimate } from "@/lib/calculations";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const inputs: FormInputs = body;
+    const { solarMeasurement, ...inputs }: FormInputs & { solarMeasurement?: SolarMeasurement } = body;
 
-    const estimate = calculateEstimate(inputs);
+    const estimate = calculateEstimate(inputs as FormInputs, solarMeasurement);
 
     return NextResponse.json({ success: true, estimate });
   } catch {

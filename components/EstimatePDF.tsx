@@ -74,6 +74,47 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
     marginBottom: 8,
   },
+  solarBox: {
+    backgroundColor: "#f0f9ff",
+    borderRadius: 4,
+    padding: "10 12",
+    borderLeft: "3px solid #0ea5e9",
+    marginBottom: 20,
+  },
+  solarTitle: {
+    fontSize: 9,
+    fontFamily: "Helvetica-Bold",
+    color: "#0369a1",
+    marginBottom: 6,
+    textTransform: "uppercase",
+    letterSpacing: 0.6,
+  },
+  solarGrid: {
+    flexDirection: "row",
+    gap: 8,
+    marginBottom: 6,
+  },
+  solarCell: {
+    flex: 1,
+    backgroundColor: "#ffffff",
+    borderRadius: 3,
+    padding: "5 8",
+  },
+  solarCellLabel: {
+    fontSize: 7,
+    color: "#94a3b8",
+    marginBottom: 2,
+  },
+  solarCellValue: {
+    fontSize: 9,
+    fontFamily: "Helvetica-Bold",
+    color: "#1e293b",
+  },
+  solarFootnote: {
+    fontSize: 7.5,
+    color: "#7dd3fc",
+    marginTop: 4,
+  },
   propertyBox: {
     backgroundColor: "#f8fafc",
     borderRadius: 4,
@@ -259,6 +300,34 @@ export default function EstimatePDF({ estimate }: Props) {
             </View>
           </View>
         </View>
+
+        {/* Solar Measurement */}
+        {estimate.solarMeasurement && (
+          <View style={styles.solarBox}>
+            <Text style={styles.solarTitle}>Satellite Roof Measurement · Google Solar API</Text>
+            <View style={styles.solarGrid}>
+              <View style={styles.solarCell}>
+                <Text style={styles.solarCellLabel}>Total Roof Area</Text>
+                <Text style={styles.solarCellValue}>{estimate.solarMeasurement.roofAreaFt2.toLocaleString()} ft²</Text>
+              </View>
+              <View style={styles.solarCell}>
+                <Text style={styles.solarCellLabel}>Ground Footprint</Text>
+                <Text style={styles.solarCellValue}>{estimate.solarMeasurement.groundFootprintFt2.toLocaleString()} ft²</Text>
+              </View>
+              <View style={styles.solarCell}>
+                <Text style={styles.solarCellLabel}>Avg Pitch</Text>
+                <Text style={styles.solarCellValue}>{estimate.solarMeasurement.pitchRise} ({estimate.solarMeasurement.pitchDegrees}°)</Text>
+              </View>
+              <View style={styles.solarCell}>
+                <Text style={styles.solarCellLabel}>Roof Segments</Text>
+                <Text style={styles.solarCellValue}>{estimate.solarMeasurement.segmentCount}</Text>
+              </View>
+            </View>
+            <Text style={styles.solarFootnote}>
+              Imagery date: {estimate.solarMeasurement.imageryDate} · Quality: {estimate.solarMeasurement.imageryQuality}
+            </Text>
+          </View>
+        )}
 
         {/* Property */}
         <View style={styles.section}>

@@ -31,6 +31,16 @@ export interface LineItem {
   total: number;
 }
 
+export interface SolarMeasurement {
+  roofAreaFt2: number;
+  groundFootprintFt2: number;
+  pitchDegrees: number;
+  pitchRise: string;
+  segmentCount: number;
+  imageryDate: string;
+  imageryQuality: string;
+}
+
 export interface EstimateData {
   estimateNumber: string;
   date: string;
@@ -49,6 +59,7 @@ export interface EstimateData {
   scopeOfWork: string;
   depositPercent: number;
   paymentNotes: string;
+  solarMeasurement?: SolarMeasurement;
 }
 
 const PITCH_MULTIPLIERS: Record<RoofPitch, number> = {
@@ -110,7 +121,7 @@ function formatDate(date: Date): string {
   return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
-export function calculateEstimate(inputs: FormInputs): EstimateData {
+export function calculateEstimate(inputs: FormInputs, solarMeasurement?: SolarMeasurement): EstimateData {
   const pitchMultiplier = PITCH_MULTIPLIERS[inputs.pitch];
   const wasteFactor = WASTE_FACTORS[inputs.pitch] + COMPLEXITY_WASTE[inputs.complexity];
   const roofSquares = Math.ceil(((inputs.squareFootage * pitchMultiplier) * (1 + wasteFactor)) / 100);
@@ -221,6 +232,7 @@ export function calculateEstimate(inputs: FormInputs): EstimateData {
     scopeOfWork: scopeLines,
     depositPercent: 50,
     paymentNotes: "50% deposit required to schedule. Remaining balance due upon project completion.",
+    solarMeasurement,
   };
 }
 
