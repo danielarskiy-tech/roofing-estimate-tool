@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import {
@@ -7,11 +8,14 @@ import {
   PITCH_LABELS,
   COMPLEXITY_LABELS,
   ROOF_TYPE_LABELS,
-  calculateEstimate,
 } from "@/lib/calculations";
+
+const WEBHOOK_URL = process.env.NEXT_PUBLIC_WEBHOOK_URL ?? "/api/webhook";
 
 export default function EstimateForm() {
   const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
+  const [webhookError, setWebhookError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -34,10 +38,24 @@ export default function EstimateForm() {
   const includePermit = watch("includePermit");
   const tearOff = watch("tearOff");
 
-  function onSubmit(data: FormInputs) {
-    const estimate = calculateEstimate(data);
-    sessionStorage.setItem("estimate", JSON.stringify(estimate));
-    router.push("/estimate");
+  async function onSubmit(data: FormInputs) {
+    setSubmitting(true);
+    setWebhookError(null);
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error ?? "Webhook error");
+      sessionStorage.setItem("estimate", JSON.stringify(json.estimate));
+      router.push("/estimate");
+    } catch (err) {
+      setWebhookError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -285,11 +303,18 @@ export default function EstimateForm() {
         </div>
       </section>
 
+      {webhookError && (
+        <p className="text-red-500 text-sm text-center bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+          {webhookError}
+        </p>
+      )}
+
       <button
         type="submit"
-        className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold text-base py-4 rounded-xl transition-colors shadow-sm"
+        disabled={submitting}
+        className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white font-semibold text-base py-4 rounded-xl transition-colors shadow-sm"
       >
-        Generate Estimate →
+        {submitting ? "Generating…" : "Generate Estimate →"}
       </button>
     </form>
   );
