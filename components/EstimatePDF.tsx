@@ -4,6 +4,7 @@ import {
   Text,
   View,
   StyleSheet,
+  Image,
 } from "@react-pdf/renderer";
 import { EstimateData, calculateTotal } from "@/lib/calculations";
 
@@ -114,6 +115,29 @@ const styles = StyleSheet.create({
     fontSize: 7.5,
     color: "#7dd3fc",
     marginTop: 4,
+  },
+  photoRow: {
+    flexDirection: "row",
+    gap: 8,
+    marginTop: 8,
+    marginBottom: 4,
+  },
+  photoBlock: {
+    flex: 1,
+  },
+  photoLabel: {
+    fontSize: 7,
+    color: "#0ea5e9",
+    fontFamily: "Helvetica-Bold",
+    marginBottom: 3,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+  },
+  propertyPhoto: {
+    width: "100%",
+    height: 120,
+    objectFit: "cover",
+    borderRadius: 4,
   },
   propertyBox: {
     backgroundColor: "#f8fafc",
@@ -321,6 +345,17 @@ export default function EstimatePDF({ estimate }: Props) {
               <View style={styles.solarCell}>
                 <Text style={styles.solarCellLabel}>Roof Segments</Text>
                 <Text style={styles.solarCellValue}>{estimate.solarMeasurement.segmentCount}</Text>
+              </View>
+            </View>
+            {/* Property photos */}
+            <View style={styles.photoRow}>
+              <View style={styles.photoBlock}>
+                <Text style={styles.photoLabel}>Street View</Text>
+                <Image src={estimate.solarMeasurement.streetViewUrl} style={styles.propertyPhoto} />
+              </View>
+              <View style={styles.photoBlock}>
+                <Text style={styles.photoLabel}>Aerial / Satellite</Text>
+                <Image src={estimate.solarMeasurement.satelliteUrl} style={styles.propertyPhoto} />
               </View>
             </View>
             <Text style={styles.solarFootnote}>

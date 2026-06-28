@@ -79,6 +79,10 @@ export default function EstimateForm() {
             segmentCount: solarData.segmentCount,
             imageryDate: solarData.imageryDate,
             imageryQuality: solarData.imageryQuality,
+            latitude: solarData.latitude,
+            longitude: solarData.longitude,
+            streetViewUrl: solarData.streetViewUrl,
+            satelliteUrl: solarData.satelliteUrl,
           }
         : undefined;
 

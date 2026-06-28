@@ -39,6 +39,10 @@ export interface SolarMeasurement {
   segmentCount: number;
   imageryDate: string;
   imageryQuality: string;
+  latitude: number;
+  longitude: number;
+  streetViewUrl: string;
+  satelliteUrl: string;
 }
 
 export interface EstimateData {

@@ -128,6 +128,27 @@ export default function EstimateEditor() {
               </div>
             ))}
           </div>
+          {/* Property photos */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <p className="text-xs text-sky-500 font-medium mb-1.5">Street View</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={estimate.solarMeasurement.streetViewUrl}
+                alt="Street view of property"
+                className="w-full rounded-xl border border-sky-100 object-cover aspect-video"
+              />
+            </div>
+            <div>
+              <p className="text-xs text-sky-500 font-medium mb-1.5">Aerial / Satellite</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={estimate.solarMeasurement.satelliteUrl}
+                alt="Satellite view of roof"
+                className="w-full rounded-xl border border-sky-100 object-cover aspect-video"
+              />
+            </div>
+          </div>
           <p className="text-xs text-sky-400">Imagery date: {estimate.solarMeasurement.imageryDate} · Used to auto-calculate roofing squares and pricing</p>
         </section>
       )}

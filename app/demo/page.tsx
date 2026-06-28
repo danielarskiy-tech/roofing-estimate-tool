@@ -1,7 +1,8 @@
+import { headers } from "next/headers";
 import { calculateEstimate, SolarMeasurement } from "@/lib/calculations";
 import DemoLoader from "@/components/DemoLoader";
 
-async function getSolarMeasurement(): Promise<SolarMeasurement | undefined> {
+async function getSolarMeasurement(baseUrl: string): Promise<SolarMeasurement | undefined> {
   try {
     const apiKey = process.env.SOLAR_API_KEY;
     if (!apiKey) return undefined;
@@ -52,6 +53,10 @@ async function getSolarMeasurement(): Promise<SolarMeasurement | undefined> {
       segmentCount: segments.length,
       imageryDate,
       imageryQuality: solar.imageryQuality ?? "UNKNOWN",
+      latitude: lat,
+      longitude: lng,
+      streetViewUrl: `${baseUrl}/api/image?type=streetview&lat=${lat}&lng=${lng}`,
+      satelliteUrl: `${baseUrl}/api/image?type=satellite&lat=${lat}&lng=${lng}`,
     };
   } catch {
     return undefined;
@@ -59,7 +64,12 @@ async function getSolarMeasurement(): Promise<SolarMeasurement | undefined> {
 }
 
 export default async function DemoPage() {
-  const solarMeasurement = await getSolarMeasurement();
+  const headersList = await headers();
+  const host = headersList.get("host") ?? "localhost:3000";
+  const proto = host.includes("localhost") ? "http" : "https";
+  const baseUrl = `${proto}://${host}`;
+
+  const solarMeasurement = await getSolarMeasurement(baseUrl);
 
   const pitchCategory = solarMeasurement
     ? solarMeasurement.pitchDegrees < 18

@@ -20,6 +20,8 @@ export interface SolarData {
   imageryQuality: string;
   latitude: number;
   longitude: number;
+  streetViewUrl: string;
+  satelliteUrl: string;
 }
 
 function degreesToPitchCategory(deg: number): {
@@ -107,6 +109,8 @@ export async function GET(req: NextRequest) {
         })
       : "Unknown";
 
+  const baseUrl = req.nextUrl.origin;
+
   const result: SolarData = {
     roofAreaFt2: Math.round(wholeRoof.areaMeters2 * 10.7639),
     groundFootprintFt2: Math.round(wholeRoof.groundAreaMeters2 * 10.7639),
@@ -120,6 +124,8 @@ export async function GET(req: NextRequest) {
     imageryQuality: solar.imageryQuality ?? "UNKNOWN",
     latitude: lat,
     longitude: lng,
+    streetViewUrl: `${baseUrl}/api/image?type=streetview&lat=${lat}&lng=${lng}`,
+    satelliteUrl: `${baseUrl}/api/image?type=satellite&lat=${lat}&lng=${lng}`,
   };
 
   return NextResponse.json({ success: true, data: result });
